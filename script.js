@@ -1,163 +1,111 @@
-
 const movies = [
-
     {
-        title: "A Ilha das Estrelas",
-        year: 2024,
-        category: "Aventura",
-        icon: "🏝️",
-        color: "#126b9b",
-        description: "Uma jornada mágica por uma ilha cheia de mistérios."
-    },
-
-    {
-        title: "O Reino Encantado",
-        year: 2023,
-        category: "Fantasia",
-        icon: "🏰",
-        color: "#7045a8",
-        description: "Um reino distante guarda segredos surpreendentes."
-    },
-
-    {
-        title: "Pequenos Heróis",
-        year: 2022,
+        title: "Frozen",
         category: "Animação",
-        icon: "🦸",
-        color: "#e07837",
-        description: "Amigos descobrem que juntos podem ir mais longe."
+        year: 2013,
+        image: "https://image.tmdb.org/t/p/w500/ym1dxyOk4jFcSl4Q2ozLm0JFVba.jpg"
     },
-
     {
-        title: "Além do Oceano",
-        year: 2025,
+        title: "Moana",
         category: "Aventura",
-        icon: "🐬",
-        color: "#20a9c2",
-        description: "Uma aventura emocionante nas profundezas do mar."
+        year: 2016,
+        image: "https://image.tmdb.org/t/p/w500/4JeejGugONWpJkbnvL12hR7B9Z9.jpg"
     },
-
     {
-        title: "O Guardião da Lua",
-        year: 2021,
-        category: "Fantasia",
-        icon: "🌙",
-        color: "#344c9d",
-        description: "Uma missão especial em um mundo mágico."
+        title: "Toy Story 4",
+        category: "Animação",
+        year: 2019,
+        image: "https://image.tmdb.org/t/p/w500/w9kR8qbmQ01HwnvK4alvnQ2ca0L.jpg"
     },
-
     {
-        title: "Corrida Cósmica",
-        year: 2024,
+        title: "Divertida Mente",
+        category: "Animação",
+        year: 2015,
+        image: "https://image.tmdb.org/t/p/w500/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg"
+    },
+    {
+        title: "Vingadores: Ultimato",
         category: "Ação",
-        icon: "🚀",
-        color: "#d34c79",
-        description: "Uma equipe encara uma corrida pelo espaço."
+        year: 2019,
+        image: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"
     },
-
     {
-        title: "Amigos da Floresta",
-        year: 2023,
-        category: "Animação",
-        icon: "🦊",
-        color: "#5b9c55",
-        description: "Uma turma muito unida protege seu lar."
-    },
-
-    {
-        title: "O Mistério do Castelo",
-        year: 2022,
+        title: "O Rei Leão",
         category: "Aventura",
-        icon: "🔮",
-        color: "#5968c5",
-        description: "Pistas misteriosas levam a uma descoberta incrível."
+        year: 2019,
+        image: "https://image.tmdb.org/t/p/w500/dzBtMocZe5bjw6r4Nhz0j5D6s7M.jpg"
+    },
+    {
+        title: "Procurando Nemo",
+        category: "Animação",
+        year: 2003,
+        image: "https://image.tmdb.org/t/p/w500/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg"
+    },
+    {
+        title: "Zootopia",
+        category: "Aventura",
+        year: 2016,
+        image: "https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg"
+    },
+    {
+        title: "Coco",
+        category: "Fantasia",
+        year: 2017,
+        image: "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg"
+    },
+    {
+        title: "Star Wars",
+        category: "Ação",
+        year: 2015,
+        image: "https://image.tmdb.org/t/p/w500/wqnLdwFVUkz3iaj6vETiebrozm.jpg"
     }
-
 ];
 
-const grid = document.querySelector("#movieGrid");
+const movieGrid = document.getElementById("movieGrid");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const empty = document.getElementById("empty");
 
-const searchInput = document.querySelector("#searchInput");
+function showMovies() {
 
-const categoryFilter = document.querySelector("#categoryFilter");
+    const term = search.value.toLowerCase();
+    const selectedCategory = category.value;
 
-const resultCount = document.querySelector("#resultCount");
+    const filtered = movies.filter(movie => {
 
-const emptyState = document.querySelector("#emptyState");
+        const nameMatches = movie.title.toLowerCase().includes(term);
 
-
-function renderMovies() {
-
-    const searchTerm = searchInput.value
-        .trim()
-        .toLowerCase();
-
-    const selectedCategory = categoryFilter.value;
-
-    const filteredMovies = movies.filter(movie => {
-
-        const matchesName = movie.title
-            .toLowerCase()
-            .includes(searchTerm);
-
-        const matchesCategory =
-            selectedCategory === "todos" ||
+        const categoryMatches =
+            selectedCategory === "todas" ||
             movie.category === selectedCategory;
 
-        return matchesName && matchesCategory;
-
+        return nameMatches && categoryMatches;
     });
 
-    grid.innerHTML = filteredMovies.map(movie => `
+    movieGrid.innerHTML = "";
 
-        <article class="movie-card">
+    filtered.forEach(movie => {
 
-            <div
-                class="poster"
-                role="img"
-                aria-label="Arte ilustrativa de ${movie.title}"
-                style="background: linear-gradient(135deg, ${movie.color}, #07183d);"
-            >
-                ${movie.icon}
-            </div>
+        const card = document.createElement("article");
+        card.className = "movie-card";
+
+        card.innerHTML = `
+            <img src="${movie.image}" alt="Pôster de ${movie.title}"
+                 onerror="this.style.display='none'">
 
             <div class="movie-info">
-
                 <h3>${movie.title}</h3>
-
-                <div class="movie-meta">
-                    ${movie.year} · Filme
-                </div>
-
-                <p>${movie.description}</p>
-
-                <span class="category-tag">
-                    ${movie.category}
-                </span>
-
+                <p>${movie.year} · ${movie.category}</p>
             </div>
+        `;
 
-        </article>
+        movieGrid.appendChild(card);
+    });
 
-    `).join("");
-
-    resultCount.textContent =
-        `${filteredMovies.length} filmes`;
-
-    emptyState.hidden =
-        filteredMovies.length !== 0;
-
+    empty.hidden = filtered.length > 0;
 }
 
+search.addEventListener("input", showMovies);
+category.addEventListener("change", showMovies);
 
-// EVENTOS
-
-searchInput.addEventListener("input", renderMovies);
-
-categoryFilter.addEventListener("change", renderMovies);
-
-
-// INICIAR CATÁLOGO
-
-renderMovies();
-```
+showMovies();

@@ -1,103 +1,56 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blue+ | Catálogo de Filmes</title>
+    <title>Disney+ | Início</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-
 <body>
 
 <header class="topbar">
-    <a class="logo" href="#">blue<span>+</span></a>
+    <a class="logo" href="#inicio">Disney<span>+</span></a>
 
     <nav>
-        <a href="#inicio">Início</a>
-        <a href="#catalogo">Filmes</a>
+        <a href="#inicio">⌂ INÍCIO</a>
+        <a href="#filmes">FILMES</a>
+        <a href="#marcas">MARCAS</a>
     </nav>
 
-    <span class="profile">A</span>
+    <input type="search" id="search" placeholder="Buscar filmes...">
+    <div class="avatar">A</div>
 </header>
 
 <main id="inicio">
 
     <section class="hero">
         <div class="hero-content">
-            <p class="eyebrow">SEU UNIVERSO DE HISTÓRIAS</p>
-
-            <h1>
-                Grandes histórias.<br>
-                <span>Um só lugar.</span>
-            </h1>
-
-            <p class="hero-text">
-                Explore aventuras, animações e mundos incríveis
-                no seu catálogo de filmes.
-            </p>
-
-            <a class="primary-button" href="#catalogo">
-                Explorar filmes
-            </a>
-        </div>
-
-        <div class="hero-art">
-            <div class="planet">✦</div>
+            <h1>HISTÓRIAS<br>INESQUECÍVEIS</h1>
+            <p>Descubra aventuras incríveis e viva grandes emoções.</p>
+            <a href="#filmes" class="button">▶ EXPLORAR</a>
         </div>
     </section>
 
-    <section class="catalog-section" id="catalogo">
+    <section class="brands" id="marcas">
+        <div class="brand disney">Disney</div>
+        <div class="brand pixar">PIXAR</div>
+        <div class="brand marvel">MARVEL</div>
+        <div class="brand starwars">STAR WARS</div>
+        <div class="brand national">NATIONAL<br>GEOGRAPHIC</div>
+    </section>
 
-        <div class="section-heading">
-            <div>
-                <p class="eyebrow">DESCUBRA ALGO NOVO</p>
-                <h2>Catálogo de filmes</h2>
-            </div>
+    <section class="catalog" id="filmes">
+        <h2>Recomendados para você</h2>
 
-            <span id="resultCount"></span>
-        </div>
-
-        <div class="controls">
-
-            <label class="search-box">
-                <input
-                    type="search"
-                    id="searchInput"
-                    placeholder="Buscar filme..."
-                >
-            </label>
-
-            <label for="categoryFilter">Categoria:</label>
-
-            <select id="categoryFilter">
-                <option value="todos">Todas</option>
-                <option value="Animação">Animação</option>
-                <option value="Aventura">Aventura</option>
-                <option value="Fantasia">Fantasia</option>
-                <option value="Ação">Ação</option>
-            </select>
-
-        </div>
+        <select id="category">
+            <option value="todas">Todas as categorias</option>
+            <option value="Animação">Animação</option>
+            <option value="Aventura">Aventura</option>
+            <option value="Ação">Ação</option>
+            <option value="Fantasia">Fantasia</option>
+        </select>
 
         <div class="movie-grid" id="movieGrid"></div>
 
-        <p id="emptyState" hidden>
-            Nenhum filme encontrado.
-        </p>
-
-    </section>
-
-</main>
-
-<footer>
-    <a class="logo" href="#">blue<span>+</span></a>
-
-    <p>Projeto escolar - Catálogo de Filmes</p>
-    <p>Desenvolvido com HTML, CSS e JavaScript.</p>
-</footer>
-
-</body>
-</html>
-```
+        <p id="empty" hidden>Nenhum filme
