@@ -75,7 +75,6 @@ nav a:hover {
 }
 
 /* BANNER */
-
 .banner {
     height: 420px;
 
@@ -83,54 +82,20 @@ nav a:hover {
         linear-gradient(
             90deg,
             #080e20 5%,
-            rgba(8, 14, 32, 0.8) 40%,
+            rgba(8, 14, 32, 0.65) 45%,
             transparent 100%
         ),
-        url("https://image.tmdb.org/t/p/original/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg");
+        url("https://i0.wp.com/moviesupclose.com/wp-content/uploads/2022/09/Avatar-Flight-of-Passage-Scene-E-2.jpg?fit=1200%2C675&ssl=1");
 
     background-size: cover;
     background-position: center;
 
     display: flex;
     align-items: center;
-
     padding: 5%;
 }
+    
 
-.banner-conteudo {
-    max-width: 500px;
-}
-
-.banner h2 {
-    font-size: 40px;
-    margin-bottom: 20px;
-}
-
-.banner p {
-    font-size: 17px;
-    line-height: 1.6;
-    margin-bottom: 25px;
-    color: #e0e5f0;
-}
-
-.banner button {
-    background-color: white;
-    color: #080e20;
-
-    border: none;
-    padding: 14px 28px;
-
-    border-radius: 5px;
-    font-weight: bold;
-    font-size: 15px;
-
-    cursor: pointer;
-}
-
-.banner button:hover {
-    background-color: #00aaff;
-    color: white;
-}
 
 /* FILEIRAS DE FILMES */
 
