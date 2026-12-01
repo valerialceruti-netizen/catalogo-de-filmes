@@ -1,111 +1,141 @@
-const movies = [
+// LISTA DE FILMES POR CATEGORIA
+
+const categorias = [
     {
-        title: "Frozen",
-        category: "Animação",
-        year: 2013,
-        image: "https://image.tmdb.org/t/p/w500/ym1dxyOk4jFcSl4Q2ozLm0JFVba.jpg"
+        nome: "Recomendados para você",
+        filmes: [
+            ["Luca", "8tABCBpzu3mZbzMB3sRzMEHEvJi"],
+            ["Divertida Mente", "2H1TmgdfNtsKlU9jKdeNyYL5y8T"],
+            ["Moana", "4JeejGugONWpJkbnvL12hVoYEDa"],
+            ["Frozen", "kgwjIb2JDHRhNk13lmSxiClFjVk"],
+            ["Encanto", "4j0PNHkMr5ax3IA8tjtxcmPU3QT"]
+        ]
     },
+
     {
-        title: "Moana",
-        category: "Aventura",
-        year: 2016,
-        image: "https://image.tmdb.org/t/p/w500/4JeejGugONWpJkbnvL12hR7B9Z9.jpg"
+        nome: "Filmes da Marvel",
+        filmes: [
+            ["Vingadores", "RYMX2wcKCBAr24UyPD7xwmjaTn"],
+            ["Homem-Aranha", "1g0dhYtq4irTY1GPXvft6k4YLjm"],
+            ["Pantera Negra", "uxzzxijgPIY7slzFvMotPv8wjKA"],
+            ["Guardiões da Galáxia", "r7vmZjiyZw9rpJMQJdXpjgiCOk9"],
+            ["Doutor Estranho", "uGBVj3bEbCoZbDjjl9wTxcygko1"]
+        ]
     },
+
     {
-        title: "Toy Story 4",
-        category: "Animação",
-        year: 2019,
-        image: "https://image.tmdb.org/t/p/w500/w9kR8qbmQ01HwnvK4alvnQ2ca0L.jpg"
+        nome: "Clássicos Disney",
+        filmes: [
+            ["O Rei Leão", "sKCr78MXSLixwmZ8DyJLrpMsd15"],
+            ["Aladdin", "ykUEbfpkf8d0w49pHh0AD2KrT52"],
+            ["A Bela e a Fera", "6aUWe0GSl69wMTSWWexsorMIvwU"],
+            ["Mulan", "5TYgKxYhnhRNNwqnRAKHkgfqi2G"],
+            ["A Pequena Sereia", "ym1dxyOk4jFcSl4Q2zmRrA5BEEN"]
+        ]
     },
+
     {
-        title: "Divertida Mente",
-        category: "Animação",
-        year: 2015,
-        image: "https://image.tmdb.org/t/p/w500/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg"
+        nome: "Aventuras e Fantasia",
+        filmes: [
+            ["Avatar", "kyeqWdyUXW608qlYkRqosgbbJyK"],
+            ["Piratas do Caribe", "poHwCZeWzJCShH7tOjg8RIoyjcw"],
+            ["Thor", "prSfAi1xGrhLQNxVSUFh61xQ4Qy"],
+            ["Jurassic World", "A0LZHXUzo5C60Oahvt7VxvwuzHw"],
+            ["Lightyear", "b9t3w1loraDh7hjdWmpcRCGODjZ"]
+        ]
     },
+
     {
-        title: "Vingadores: Ultimato",
-        category: "Ação",
-        year: 2019,
-        image: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"
-    },
-    {
-        title: "O Rei Leão",
-        category: "Aventura",
-        year: 2019,
-        image: "https://image.tmdb.org/t/p/w500/dzBtMocZe5bjw6r4Nhz0j5D6s7M.jpg"
-    },
-    {
-        title: "Procurando Nemo",
-        category: "Animação",
-        year: 2003,
-        image: "https://image.tmdb.org/t/p/w500/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg"
-    },
-    {
-        title: "Zootopia",
-        category: "Aventura",
-        year: 2016,
-        image: "https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg"
-    },
-    {
-        title: "Coco",
-        category: "Fantasia",
-        year: 2017,
-        image: "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg"
-    },
-    {
-        title: "Star Wars",
-        category: "Ação",
-        year: 2015,
-        image: "https://image.tmdb.org/t/p/w500/wqnLdwFVUkz3iaj6vETiebrozm.jpg"
+        nome: "Animações",
+        filmes: [
+            ["Toy Story", "uXDfjJbdP4ijW5hWSBrPrlKpxab"],
+            ["Procurando Nemo", "eHuGQ10FUzK1mdOY69wF5pGgEf5"],
+            ["Ratatouille", "t3vaWRPSf6WjDSamIkKDs1iQWna"],
+            ["Os Incríveis", "2LqaLgk4Z226KkgPJuiOQ58wvrm"],
+            ["Monstros S.A.", "sgheSKxZkttIe8ONsf2sWXPgip3"]
+        ]
     }
 ];
 
-const movieGrid = document.getElementById("movieGrid");
-const search = document.getElementById("search");
-const category = document.getElementById("category");
-const empty = document.getElementById("empty");
 
-function showMovies() {
+// CRIAR AS FILEIRAS
 
-    const term = search.value.toLowerCase();
-    const selectedCategory = category.value;
+const fileiras = document.getElementById("fileiras");
 
-    const filtered = movies.filter(movie => {
+categorias.forEach(categoria => {
 
-        const nameMatches = movie.title.toLowerCase().includes(term);
+    const secao = document.createElement("section");
 
-        const categoryMatches =
-            selectedCategory === "todas" ||
-            movie.category === selectedCategory;
+    secao.classList.add("fileira");
 
-        return nameMatches && categoryMatches;
+    secao.innerHTML = `
+        <h2>${categoria.nome}</h2>
+
+        <div class="filmes">
+
+            ${categoria.filmes.map(filme => `
+
+                <div class="filme">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/${filme[1]}.jpg"
+                        alt="${filme[0]}"
+                    >
+
+                    <h3>${filme[0]}</h3>
+
+                </div>
+
+            `).join("")}
+
+        </div>
+    `;
+
+    fileiras.appendChild(secao);
+
+});
+
+
+// PESQUISAR FILMES
+
+const pesquisa = document.getElementById("pesquisa");
+
+pesquisa.addEventListener("input", function() {
+
+    const texto = pesquisa.value.toLowerCase();
+
+    const todosFilmes = document.querySelectorAll(".filme");
+
+    const todasFileiras = document.querySelectorAll(".fileira");
+
+    todosFilmes.forEach(filme => {
+
+        const nome = filme.querySelector("h3").textContent.toLowerCase();
+
+        filme.style.display = nome.includes(texto) ? "block" : "none";
+
     });
 
-    movieGrid.innerHTML = "";
+    todasFileiras.forEach(fileira => {
 
-    filtered.forEach(movie => {
+        const filmesVisiveis = fileira.querySelectorAll(
+            '.filme:not([style*="display: none"])'
+        );
 
-        const card = document.createElement("article");
-        card.className = "movie-card";
+        fileira.style.display =
+            filmesVisiveis.length > 0 ? "block" : "none";
 
-        card.innerHTML = `
-            <img src="${movie.image}" alt="Pôster de ${movie.title}"
-                 onerror="this.style.display='none'">
-
-            <div class="movie-info">
-                <h3>${movie.title}</h3>
-                <p>${movie.year} · ${movie.category}</p>
-            </div>
-        `;
-
-        movieGrid.appendChild(card);
     });
 
-    empty.hidden = filtered.length > 0;
+});
+
+
+// BOTÃO DO BANNER
+
+function irParaCatalogo() {
+
+    document.getElementById("catalogo").scrollIntoView({
+        behavior: "smooth"
+    });
+
 }
-
-search.addEventListener("input", showMovies);
-category.addEventListener("change", showMovies);
-
-showMovies();

@@ -3,54 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Disney+ | Início</title>
+
+    <title>Disney | Filmes e Séries</title>
+
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<header class="topbar">
-    <a class="logo" href="#inicio">Disney<span>+</span></a>
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
 
-    <nav>
-        <a href="#inicio">⌂ INÍCIO</a>
-        <a href="#filmes">FILMES</a>
-        <a href="#marcas">MARCAS</a>
-    </nav>
+        <h1 class="logo">Disney<span>+</span></h1>
 
-    <input type="search" id="search" placeholder="Buscar filmes...">
-    <div class="avatar">A</div>
-</header>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#catalogo">Filmes</a>
+            <a href="#catalogo">Séries</a>
+        </nav>
 
-<main id="inicio">
+        <input
+            type="text"
+            id="pesquisa"
+            placeholder="Pesquisar filmes..."
+        >
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1>HISTÓRIAS<br>INESQUECÍVEIS</h1>
-            <p>Descubra aventuras incríveis e viva grandes emoções.</p>
-            <a href="#filmes" class="button">▶ EXPLORAR</a>
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="banner" id="inicio">
+
+        <div class="banner-conteudo">
+
+            <h2>Histórias incríveis esperam por você</h2>
+
+            <p>
+                Descubra filmes, animações e aventuras
+                para assistir quando quiser.
+            </p>
+
+            <button onclick="irParaCatalogo()">
+                Explorar filmes
+            </button>
+
         </div>
+
     </section>
 
-    <section class="brands" id="marcas">
-        <div class="brand disney">Disney</div>
-        <div class="brand pixar">PIXAR</div>
-        <div class="brand marvel">MARVEL</div>
-        <div class="brand starwars">STAR WARS</div>
-        <div class="brand national">NATIONAL<br>GEOGRAPHIC</div>
-    </section>
+    <!-- CATALOGO DE FILMES -->
+    <main id="catalogo">
 
-    <section class="catalog" id="filmes">
-        <h2>Recomendados para você</h2>
+        <div id="fileiras"></div>
 
-        <select id="category">
-            <option value="todas">Todas as categorias</option>
-            <option value="Animação">Animação</option>
-            <option value="Aventura">Aventura</option>
-            <option value="Ação">Ação</option>
-            <option value="Fantasia">Fantasia</option>
-        </select>
+    </main>
 
-        <div class="movie-grid" id="movieGrid"></div>
+    <!-- RODAPÉ -->
+    <footer>
+        <p>Disney+ | Projeto escolar de Desenvolvimento Web</p>
+        <p>Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
 
-        <p id="empty" hidden>Nenhum filme
+    <script src="script.js"></script>
+
+</body>
+</html>

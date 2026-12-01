@@ -1,263 +1,164 @@
+/* CONFIGURAÇÕES GERAIS */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    background: #040714;
-    color: white;
-    font-family: Arial, sans-serif;
+html {
+    scroll-behavior: smooth;
 }
 
-.topbar {
+body {
+    background-color: #080e20;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    width: 100%;
     height: 75px;
-    padding: 0 5%;
+    background-color: #080e20;
+
     display: flex;
     align-items: center;
-    gap: 35px;
-    background: #040714;
+    justify-content: space-between;
+
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .logo {
     color: white;
-    font-size: 30px;
-    font-weight: bold;
-    font-style: italic;
-    text-decoration: none;
+    font-size: 32px;
 }
 
 .logo span {
-    font-style: normal;
+    color: #00aaff;
 }
 
 nav {
     display: flex;
-    gap: 25px;
+    gap: 30px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    font-size: 11px;
-    font-weight: bold;
+    font-size: 15px;
 }
 
 nav a:hover {
     color: #00aaff;
 }
 
-#search {
-    margin-left: auto;
-    padding: 10px;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid white;
+/* PESQUISA */
+
+#pesquisa {
+    background-color: #18243d;
+    border: 1px solid #34435e;
+    border-radius: 20px;
+
+    padding: 11px 15px;
     color: white;
     outline: none;
+    width: 210px;
 }
 
-.avatar {
-    width: 35px;
-    height: 35px;
-    background: #1765a5;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
+#pesquisa::placeholder {
+    color: #b9c3d6;
 }
 
-.hero {
-    height: 550px;
-    background-image:
-        linear-gradient(90deg, #040714 5%, transparent 100%),
-        linear-gradient(0deg, #040714, transparent 50%),
-        url("https://image.tmdb.org/t/p/original/7ABsaBkO1jA2psC8Hy4IDhkID4h.jpg");
+/* BANNER */
+
+.banner {
+    height: 420px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #080e20 5%,
+            rgba(8, 14, 32, 0.8) 40%,
+            transparent 100%
+        ),
+        url("https://image.tmdb.org/t/p/original/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg");
+
     background-size: cover;
     background-position: center;
+
     display: flex;
     align-items: center;
+
+    padding: 5%;
 }
 
-.hero-content {
-    padding-left: 7%;
-    max-width: 550px;
+.banner-conteudo {
+    max-width: 500px;
 }
 
-.hero h1 {
-    font-size: 60px;
+.banner h2 {
+    font-size: 40px;
     margin-bottom: 20px;
 }
 
-.hero p {
+.banner p {
     font-size: 17px;
-    color: #ddd;
+    line-height: 1.6;
     margin-bottom: 25px;
-    line-height: 1.5;
+    color: #e0e5f0;
 }
 
-.button {
-    background: white;
-    color: #040714;
-    padding: 15px 25px;
-    text-decoration: none;
-    font-weight: bold;
+.banner button {
+    background-color: white;
+    color: #080e20;
+
+    border: none;
+    padding: 14px 28px;
+
     border-radius: 5px;
-    display: inline-block;
-}
-
-.button:hover {
-    background: #00aaff;
-    color: white;
-}
-
-.brands {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 15px;
-    padding: 30px 5%;
-}
-
-.brand {
-    height: 100px;
-    border: 2px solid #303b56;
-    border-radius: 10px;
-    background: linear-gradient(145deg, #192746, #080d1d);
-    display: grid;
-    place-items: center;
-    font-size: 22px;
     font-weight: bold;
-    text-align: center;
-    transition: .3s;
+    font-size: 15px;
+
+    cursor: pointer;
 }
 
-.brand:hover {
-    transform: scale(1.05);
-    border-color: white;
-}
-
-.pix ar {
-    font-family: Georgia, serif;
-}
-
-.marvel {
+.banner button:hover {
+    background-color: #00aaff;
     color: white;
 }
 
-.marvel::first-letter {
-    color: red;
+/* FILEIRAS DE FILMES */
+
+#catalogo {
+    padding-top: 20px;
 }
 
-.starwars {
-    font-size: 18px;
+.fileira {
+    margin: 35px 5%;
 }
 
-.national {
-    font-size: 13px;
-    letter-spacing: 2px;
+.fileira h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
 }
 
-.catalog {
-    padding: 35px 5% 70px;
-}
+/* CARDS */
 
-.catalog h2 {
-    margin-bottom: 20px;
-}
-
-#category {
-    background: #10182b;
-    color: white;
-    border: 1px solid #38445d;
-    padding: 10px;
-    margin-bottom: 25px;
-    border-radius: 5px;
-}
-
-.movie-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+.filmes {
+    display: flex;
     gap: 18px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 10px 5px 20px;
+
+    scroll-behavior: smooth;
 }
 
-.movie-card {
-    background: #10182b;
-    border-radius: 8px;
-    overflow: hidden;
-    transition: .3s;
-}
-
-.movie-card:hover {
-    transform: scale(1.05);
-}
-
-.movie-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    display: block;
-}
-
-.movie-info {
-    padding: 12px;
-}
-
-.movie-info h3 {
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.movie-info p {
-    color: #aab4c8;
-    font-size: 11px;
-}
-
-footer {
-    text-align: center;
-    padding: 35px;
-    border-top: 1px solid #303b56;
-    color: #aaa;
-}
-
-@media (max-width: 800px) {
-    .movie-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .brands {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 550px) {
-    .topbar {
-        height: auto;
-        padding: 15px;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    nav {
-        gap: 12px;
-    }
-
-    #search {
-        width: 100%;
-        margin: 0;
-    }
-
-    .hero {
-        height: 420px;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-    }
-
-    .movie-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .movie-card img {
-        height: 220px;
-    }
-}
+.fil
