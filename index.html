@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue+ | Catálogo de Filmes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="logo" href="#">blue<span>+</span></a>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#catalogo">Filmes</a>
+    </nav>
+
+    <span class="profile">A</span>
+</header>
+
+<main id="inicio">
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">SEU UNIVERSO DE HISTÓRIAS</p>
+
+            <h1>
+                Grandes histórias.<br>
+                <span>Um só lugar.</span>
+            </h1>
+
+            <p class="hero-text">
+                Explore aventuras, animações e mundos incríveis
+                no seu catálogo de filmes.
+            </p>
+
+            <a class="primary-button" href="#catalogo">
+                Explorar filmes
+            </a>
+        </div>
+
+        <div class="hero-art">
+            <div class="planet">✦</div>
+        </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">DESCUBRA ALGO NOVO</p>
+                <h2>Catálogo de filmes</h2>
+            </div>
+
+            <span id="resultCount"></span>
+        </div>
+
+        <div class="controls">
+
+            <label class="search-box">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Buscar filme..."
+                >
+            </label>
+
+            <label for="categoryFilter">Categoria:</label>
+
+            <select id="categoryFilter">
+                <option value="todos">Todas</option>
+                <option value="Animação">Animação</option>
+                <option value="Aventura">Aventura</option>
+                <option value="Fantasia">Fantasia</option>
+                <option value="Ação">Ação</option>
+            </select>
+
+        </div>
+
+        <div class="movie-grid" id="movieGrid"></div>
+
+        <p id="emptyState" hidden>
+            Nenhum filme encontrado.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <a class="logo" href="#">blue<span>+</span></a>
+
+    <p>Projeto escolar - Catálogo de Filmes</p>
+    <p>Desenvolvido com HTML, CSS e JavaScript.</p>
+</footer>
+
+</body>
+</html>
+```
