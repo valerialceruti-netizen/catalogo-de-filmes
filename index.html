@@ -3,17 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Disney | Filmes e Séries</title>
-
+    <title>Disney+ | Filmes e Séries</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
     <header class="cabecalho">
-
         <h1 class="logo">Disney<span>+</span></h1>
 
         <nav>
@@ -27,67 +23,55 @@
             id="pesquisa"
             placeholder="Pesquisar filmes..."
         >
-
     </header>
 
-    <!-- BANNER PRINCIPAL 3D NEON -->
     <section class="banner" id="inicio">
 
-        <div class="banner-fundo"></div>
-
         <div class="banner-conteudo">
-
-            <span class="banner-tag">
-                ✦ EXPERIÊNCIA CINEMATOGRÁFICA
-            </span>
+            <span class="banner-tag">✦ EXPERIÊNCIA CINEMATOGRÁFICA</span>
 
             <h2>
-                EXPLORE NOVOS
-                <span>UNIVERSOS</span>
+                HISTÓRIAS
+                <span>SEM LIMITES</span>
             </h2>
 
             <p>
-                Entre em mundos extraordinários e descubra
-                histórias que vão além da imaginação.
+                Descubra novos universos, aventuras extraordinárias
+                e histórias que vão além da imaginação.
             </p>
 
-            <button
-                onclick="irParaCatalogo()"
-                class="botao-banner"
-            >
-                <span>▶</span> EXPLORAR FILMES
+            <button onclick="irParaCatalogo()" class="botao-banner">
+                ▶ EXPLORAR FILMES
             </button>
-
         </div>
 
-        <!-- AVATAR FUTURISTA -->
         <div class="avatar-cena">
-
             <div class="avatar-aura"></div>
+            <div class="avatar-anel"></div>
 
             <div class="avatar-rosto">
-
                 <div class="avatar-orelha esquerda"></div>
                 <div class="avatar-orelha direita"></div>
 
-                <div class="avatar-cabeca"></div>
+                <div class="avatar-cabeca">
+                    <div class="avatar-testa"></div>
 
-                <div class="avatar-olhos">
-                    <div class="olho"></div>
-                    <div class="olho"></div>
+                    <div class="avatar-olhos">
+                        <span class="olho"></span>
+                        <span class="olho"></span>
+                    </div>
+
+                    <div class="avatar-nariz"></div>
+                    <div class="avatar-boca"></div>
+
+                    <div class="pontos-rosto pontos-esquerda"></div>
+                    <div class="pontos-rosto pontos-direita"></div>
                 </div>
-
-                <div class="avatar-nariz"></div>
-                <div class="avatar-boca"></div>
-
-                <div class="avatar-marcas marca1"></div>
-                <div class="avatar-marcas marca2"></div>
-                <div class="avatar-marcas marca3"></div>
-
             </div>
 
-            <div class="avatar-luz"></div>
-
+            <div class="particulas particula1"></div>
+            <div class="particulas particula2"></div>
+            <div class="particulas particula3"></div>
         </div>
 
         <div class="banner-detalhe">
@@ -96,20 +80,13 @@
 
     </section>
 
-    <!-- CATÁLOGO DE FILMES -->
     <main id="catalogo">
-
         <div id="fileiras"></div>
-
     </main>
 
-    <!-- RODAPÉ -->
     <footer>
-
         <p>Disney+ | Projeto escolar de Desenvolvimento Web</p>
-
         <p>Desenvolvido com HTML, CSS e JavaScript.</p>
-
     </footer>
 
     <script src="script.js"></script>
