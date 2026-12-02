@@ -86,35 +86,23 @@ nav a:hover {
 }
 
 /* BANNER PRINCIPAL */
+/* REMOVER DEFINITIVAMENTE A FOTO ANTIGA DO BANNER */
 
 .banner {
-    position: relative;
-    min-height: 490px;
-    display: flex;
-    align-items: center;
-    padding: 55px 6%;
-    overflow: hidden;
-    isolation: isolate;
-
-    background:
-        radial-gradient(
-            circle at 78% 45%,
-            rgba(0, 130, 255, 0.28),
-            transparent 34%
-        ),
-        radial-gradient(
-            circle at 90% 80%,
-            rgba(130, 35, 255, 0.25),
-            transparent 35%
-        ),
-        linear-gradient(
-            110deg,
-            #050a18,
-            #0a1730 60%,
-            #100b2b
-        );
+    background-image: none !important;
+    background-color: #080e20 !important;
 }
 
+/* NOVO FUNDO NEON */
+.banner {
+    background:
+        radial-gradient(ellipse at 75% 50%, #123c70 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #35105d 0%, transparent 45%),
+        linear-gradient(110deg, #050a18, #09152c 60%, #100b2c) !important;
+    background-image: none !important;
+}
+
+         
 .banner::before {
     content: "";
     position: absolute;
